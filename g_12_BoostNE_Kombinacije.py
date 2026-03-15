@@ -43,14 +43,27 @@ from qiskit_machine_learning.utils import algorithm_globals
 from qiskit.circuit.library import ZZFeatureMap, TwoLocal
 from qiskit.quantum_info import Statevector, Pauli
 
-CSV_PATH = "/Users/4c/Desktop/GHQ/data/loto7hh_4580_k21.csv"
+CSV_PATH = "/data/loto7hh_4580_k21.csv"
 
 df = pd.read_csv(CSV_PATH)
 print()
 print(df)
 print()
 """
+      Num1  Num2  Num3  Num4  Num5  Num6  Num7
+0        5    14    15    17    28    30    34
+1        2     3    13    18    19    23    37
+2       13    17    18    20    21    26    39
+3       17    20    23    26    35    36    38
+4        3     4     8    11    29    32    37
+...    ...   ...   ...   ...   ...   ...   ...
+4575     2     5    12    14    23    24    32
+4576     5     6    12    18    22    29    31
+4577     1     9    10    16    22    24    31
+4578    13    16    24    28    33    34    35
+4579     9    10    27    29    30    34    37
 
+[4580 rows x 7 columns]
 """
 
 
@@ -58,13 +71,13 @@ SEED = 39
 np.random.seed(SEED)
 algorithm_globals.random_seed = SEED
 
-EMBED_DIM = 3
-MAX_EPOCHS = 20
-LR = 0.2
-FD_EPS = 1e-3
+EMBED_DIM = 3    # dimenzija embeddinga
+MAX_EPOCHS = 20  # dovoljan broj iteracija
+LR = 0.2         # learning rate (step size)
+FD_EPS = 1e-3    # finite difference epsilon (za numeričku derivaciju)
 
-BOOSTNE_ALPHA = 0.5
-BOOSTNE_T = 8
+BOOSTNE_ALPHA = 0.5 # alpha
+BOOSTNE_T = 8       # number of iterations
 
 
 def load_draws(csv_path=CSV_PATH):
@@ -244,7 +257,7 @@ def main():
     print()
     """
     Predikcija (BoostNE + kvantna regresija, deterministički, strukturno):
-    (8, 11, 16, 23, 26, 33, 36)
+    (8, 11, x, y, z, 33, 36)
 
     Score: 0.5020534860171247
     """
